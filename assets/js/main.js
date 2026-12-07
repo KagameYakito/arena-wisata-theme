@@ -14,3 +14,11 @@ document.addEventListener('DOMContentLoaded', function () {
 	}, { threshold: 0.15 });
 	document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 });
+
+// Filter chips: toggle visual
+document.querySelectorAll('.filter-chip').forEach(function (chip) {
+	chip.addEventListener('click', function () {
+		chip.classList.toggle('ring-2');
+		chip.classList.toggle('ring-brand/30');
+	});
+});
