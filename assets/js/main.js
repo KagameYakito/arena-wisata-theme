@@ -116,29 +116,53 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	}
 
-	// --- Pagination Interactivity (Simulasi) ---
+	// --- Pagination Interactivity (Revised) ---
 	document.querySelectorAll('nav[aria-label="Navigasi halaman"]').forEach(function(nav) {
-		var buttons = nav.querySelectorAll('button');
-		buttons.forEach(function(btn) {
+		var buttons = Array.from(nav.querySelectorAll('button'));
+		// Filter tombol angka (yang tidak punya aria-label)
+		var numBtns = buttons.filter(function(b) { return !b.hasAttribute('aria-label'); });
+		var prevBtn = buttons.find(function(b) { return b.getAttribute('aria-label') === 'Sebelumnya'; });
+		var nextBtn = buttons.find(function(b) { return b.getAttribute('aria-label') === 'Berikutnya'; });
+
+		// Fungsi untuk mengubah tampilan tombol aktif
+		function updateActiveState(index) {
+			numBtns.forEach(function(b) {
+				// Reset ke style putih
+				b.className = 'w-9 h-9 rounded-full text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:border-brand hover:text-brand';
+			});
+			// Set style biru untuk yang aktif
+			if (numBtns[index]) {
+				numBtns[index].className = 'w-9 h-9 rounded-full text-sm font-semibold transition bg-brand text-white shadow-md transform scale-105';
+			}
+		}
+
+		// Set state awal (default halaman 2 / index 1 sesuai HTML kita)
+		var activeIndex = 1; 
+		updateActiveState(activeIndex);
+
+		// 1. Klik Angka Langsung
+		numBtns.forEach(function(btn, idx) {
 			btn.addEventListener('click', function() {
-				// Cek apakah ini tombol angka (bukan panah prev/next)
-				if (!btn.hasAttribute('aria-label')) {
-					// 1. Reset semua tombol angka di grup ini jadi putih
-					buttons.forEach(function(b) {
-						if (!b.hasAttribute('aria-label')) {
-							b.className = 'w-9 h-9 rounded-full text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:border-brand hover:text-brand';
-						}
-					});
-					// 2. Set tombol yang diklik jadi biru (aktif)
-					btn.className = 'w-9 h-9 rounded-full text-sm font-semibold transition bg-brand text-white shadow-md transform scale-105';
-					
-					// 3. Kasih feedback Toast (kalau fungsi showToast tersedia)
-					if (typeof showToast === 'function') {
-						showToast('Memuat halaman ' + btn.innerText + '...', 'success');
-					}
-				}
+				activeIndex = idx;
+				updateActiveState(activeIndex);
 			});
 		});
+
+		// 2. Klik Panah Sebelumnya (Looping: 1 -> 5)
+		if (prevBtn) {
+			prevBtn.addEventListener('click', function() {
+				activeIndex = (activeIndex - 1 + numBtns.length) % numBtns.length;
+				updateActiveState(activeIndex);
+			});
+		}
+
+		// 3. Klik Panah Berikutnya (Looping: 5 -> 1)
+		if (nextBtn) {
+			nextBtn.addEventListener('click', function() {
+				activeIndex = (activeIndex + 1) % numBtns.length;
+				updateActiveState(activeIndex);
+			});
+		}
 	});
 
 	// --- Navbar Scroll Effect ---
