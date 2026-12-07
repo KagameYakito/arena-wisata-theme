@@ -6,3 +6,20 @@
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .animate-fadeIn { animation: fadeIn .4s ease; }
+
+/* Toast Animation */
+.toast {
+	pointer-events: auto;
+	animation: slideInRight 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+.toast.hiding {
+	animation: fadeOut 0.3s ease forwards;
+}
+@keyframes slideInRight {
+	from { transform: translateX(120%); opacity: 0; }
+	to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fadeOut {
+	from { transform: translateX(0); opacity: 1; }
+	to { transform: translateX(120%); opacity: 0; }
+}

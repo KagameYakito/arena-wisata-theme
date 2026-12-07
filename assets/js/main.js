@@ -53,25 +53,65 @@ document.addEventListener('DOMContentLoaded', function () {
 			icon.classList.toggle('rotate-180');
 		});
 	});
-	// Form validation (stub - akan diupgrade Sprint 4)
+	// --- Toast Notification System ---
+	function showToast(message, type = 'success') {
+		var container = document.getElementById('toast-container');
+		if (!container) return;
+
+		var toast = document.createElement('div');
+		var colors = type === 'success' 
+			? 'bg-green-500 text-white' 
+			: 'bg-red-500 text-white';
+		var icon = type === 'success'
+			? '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>'
+			: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>';
+
+		toast.className = `toast flex items-center gap-3 px-4 py-3 rounded-lg shadow-lg ${colors} text-sm font-medium`;
+		toast.innerHTML = `${icon} <span>${message}</span>`;
+
+		container.appendChild(toast);
+
+		// Auto remove after 3 seconds
+		setTimeout(function() {
+			toast.classList.add('hiding');
+			setTimeout(function() { toast.remove(); }, 300);
+		}, 3000);
+	}
+
+	// --- Form Validation & Submit ---
 	var form = document.getElementById('daftar-form');
 	if (form) {
 		form.addEventListener('submit', function (e) {
 			e.preventDefault();
 			var valid = true;
+			var emailInput = form.querySelector('input[name="email"]');
+			var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+			// Reset border
+			form.querySelectorAll('input, textarea').forEach(function(input) {
+				input.classList.remove('border-red-500');
+			});
+
+			// Check required fields
 			form.querySelectorAll('[required]').forEach(function (input) {
 				if (!input.value.trim()) {
 					input.classList.add('border-red-500');
 					valid = false;
-				} else {
-					input.classList.remove('border-red-500');
 				}
 			});
+
+			// Check email format
+			if (emailInput && emailInput.value && !emailRegex.test(emailInput.value)) {
+				emailInput.classList.add('border-red-500');
+				showToast('Format email tidak valid!', 'error');
+				valid = false;
+			}
+
 			if (valid) {
-				alert('Pendaftaran berhasil! Kami akan menghubungi Anda.');
+				showToast('Pendaftaran berhasil! Tim kami akan menghubungi Anda.', 'success');
 				form.reset();
 			} else {
-				alert('Mohon lengkapi semua field yang wajib diisi.');
+				showToast('Mohon lengkapi data dengan benar.', 'error');
 			}
 		});
 	}

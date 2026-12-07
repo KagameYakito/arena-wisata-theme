@@ -45,6 +45,9 @@
 		</div>
 	</div>
 </footer>
+	<!-- Toast Notification Container -->
+	<div id="toast-container" class="fixed top-24 right-4 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
 <?php wp_footer(); ?>
 </body>
 </html>
