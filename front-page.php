@@ -9,6 +9,14 @@
 		<h1 class="reveal border-l-4 border-brand pl-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight max-w-3xl">
 			Kembangkan Kompetensi, Siapkan Diri untuk Tantangan Profesional
 		</h1>
+		<div class="mt-8 flex flex-wrap gap-4">
+			<a href="<?php echo esc_url( home_url( '/pendaftaran/' ) ); ?>" class="inline-flex bg-brand hover:bg-brandDark text-white font-semibold px-8 py-4 rounded-full transition shadow-lg shadow-brand/30 text-lg">
+				Daftar Sekarang
+			</a>
+			<a href="#sertifikasi" class="inline-flex bg-white/10 hover:bg-white/20 backdrop-blur text-white font-semibold px-8 py-4 rounded-full transition border border-white/30 text-lg">
+				Lihat Pelatihan
+			</a>
+		</div>
 	</div>
 </section>
 

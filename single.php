@@ -12,9 +12,9 @@
 				Termasuk Sertifikat Kompetensi KEMNAKER RI (Lulus Ujian Evaluasi)
 			</div>
 			<div class="mt-6">
-				<a href="#form-daftar" class="inline-flex bg-brand hover:bg-brandDark text-white font-semibold px-6 py-3 rounded-full transition shadow-lg shadow-brand/20">
-					Daftar Pelatihan Sekarang
-				</a>
+                <a href="<?php echo esc_url( home_url( '/pendaftaran/' ) ); ?>" class="inline-flex bg-brand hover:bg-brandDark text-white font-semibold px-6 py-3 rounded-full transition shadow-lg shadow-brand/20">
+                    Daftar Pelatihan Sekarang
+                </a>
 			</div>
 		</div>
 		<div class="reveal">
