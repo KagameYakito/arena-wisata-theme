@@ -23,3 +23,7 @@
 	from { transform: translateX(0); opacity: 1; }
 	to { transform: translateX(120%); opacity: 0; }
 }
+
+/* Transisi antar step */
+.step-panel { animation: stepFade .4s ease; }
+@keyframes stepFade { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }

@@ -180,4 +180,122 @@ document.addEventListener('DOMContentLoaded', function () {
 			}
 		});
 	}
+
+	// --- Multi-step Form (Halaman Pendaftaran) ---
+	(function () {
+		var form = document.getElementById('daftar-multi');
+		if (!form) return;
+
+		var panels = form.querySelectorAll('.step-panel');
+		var btnPrev = document.getElementById('btn-prev');
+		var btnNext = document.getElementById('btn-next');
+		var btnSubmit = document.getElementById('btn-submit');
+		var progressBar = document.getElementById('progress-bar');
+		var dots = document.querySelectorAll('.step-circle');
+		var labels = document.querySelectorAll('.step-label');
+		var lines = document.querySelectorAll('.step-line');
+		var current = 1;
+		var total = 3;
+
+		function validateStep(step) {
+			var panel = form.querySelector('.step-panel[data-panel="' + step + '"]');
+			var ok = true;
+			panel.querySelectorAll('[required]').forEach(function (input) {
+				input.classList.remove('border-red-500');
+				if (input.type === 'radio') {
+					var group = panel.querySelectorAll('input[name="' + input.name + '"]');
+					var anyChecked = Array.from(group).some(function (r) { return r.checked; });
+					if (!anyChecked) ok = false;
+				} else if (input.type === 'checkbox') {
+					if (!input.checked) ok = false;
+				} else if (!input.value.trim()) {
+					input.classList.add('border-red-500');
+					ok = false;
+				}
+			});
+			// email regex khusus step 1
+			if (step === 1) {
+				var email = panel.querySelector('input[name="email"]');
+				if (email && email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+					email.classList.add('border-red-500');
+					ok = false;
+				}
+			}
+			return ok;
+		}
+
+		function fillReview() {
+			var fields = ['nama', 'email', 'hp', 'perusahaan', 'jenis', 'tanggal', 'jumlah'];
+			fields.forEach(function (f) {
+				var el = form.querySelector('[name="' + f + '"]');
+				var box = document.querySelector('[data-review="' + f + '"]');
+				if (el && box) box.textContent = el.value || '-';
+			});
+			var metode = form.querySelector('input[name="metode"]:checked');
+			var boxM = document.querySelector('[data-review="metode"]');
+			if (boxM) boxM.textContent = metode ? metode.value : '-';
+		}
+
+		function showStep(n) {
+			panels.forEach(function (p) {
+				p.classList.toggle('hidden', Number(p.getAttribute('data-panel')) !== n);
+			});
+			// update dots
+			dots.forEach(function (d) {
+				var s = Number(d.getAttribute('data-step'));
+				var active = s === n;
+				var done = s < n;
+				d.className = 'step-circle w-10 h-10 grid place-items-center rounded-full font-bold text-sm transition-all duration-300 ' +
+					(active ? 'bg-brand text-white ring-4 ring-brand/20' : done ? 'bg-accent text-white' : 'bg-slate-200 text-slate-500');
+				if (done) d.innerHTML = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>';
+			});
+			// update labels
+			labels.forEach(function (l, i) {
+				l.classList.toggle('text-brand', i + 1 === n);
+				l.classList.toggle('text-slate-400', i + 1 !== n);
+			});
+			// update lines
+			lines.forEach(function (ln) {
+				var s = Number(ln.getAttribute('data-line'));
+				ln.classList.toggle('bg-brand', s < n);
+				ln.classList.toggle('bg-slate-200', s >= n);
+			});
+			// progress bar
+			progressBar.style.width = (n / total * 100) + '%';
+			// buttons
+			btnPrev.classList.toggle('hidden', n === 1);
+			btnPrev.classList.toggle('inline-flex', n !== 1);
+			btnNext.classList.toggle('hidden', n === total);
+			btnSubmit.classList.toggle('hidden', n !== total);
+			if (n === total) fillReview();
+		}
+
+		btnNext.addEventListener('click', function () {
+			if (validateStep(current)) {
+				current++;
+				showStep(current);
+			} else {
+				if (typeof showToast === 'function') showToast('Lengkapi data yang wajib diisi.', 'error');
+			}
+		});
+
+		btnPrev.addEventListener('click', function () {
+			current--;
+			showStep(current);
+		});
+
+		form.addEventListener('submit', function (e) {
+			e.preventDefault();
+			if (validateStep(3)) {
+				if (typeof showToast === 'function') showToast('Pendaftaran berhasil dikirim! Tim kami akan menghubungi Anda.', 'success');
+				form.reset();
+				current = 1;
+				showStep(1);
+			} else {
+				if (typeof showToast === 'function') showToast('Centang persetujuan terlebih dahulu.', 'error');
+			}
+		});
+
+		showStep(1);
+	})();
 });
