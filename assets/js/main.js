@@ -115,4 +115,45 @@ document.addEventListener('DOMContentLoaded', function () {
 			}
 		});
 	}
+
+	// --- Pagination Interactivity (Simulasi) ---
+	document.querySelectorAll('nav[aria-label="Navigasi halaman"]').forEach(function(nav) {
+		var buttons = nav.querySelectorAll('button');
+		buttons.forEach(function(btn) {
+			btn.addEventListener('click', function() {
+				// Cek apakah ini tombol angka (bukan panah prev/next)
+				if (!btn.hasAttribute('aria-label')) {
+					// 1. Reset semua tombol angka di grup ini jadi putih
+					buttons.forEach(function(b) {
+						if (!b.hasAttribute('aria-label')) {
+							b.className = 'w-9 h-9 rounded-full text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:border-brand hover:text-brand';
+						}
+					});
+					// 2. Set tombol yang diklik jadi biru (aktif)
+					btn.className = 'w-9 h-9 rounded-full text-sm font-semibold transition bg-brand text-white shadow-md transform scale-105';
+					
+					// 3. Kasih feedback Toast (kalau fungsi showToast tersedia)
+					if (typeof showToast === 'function') {
+						showToast('Memuat halaman ' + btn.innerText + '...', 'success');
+					}
+				}
+			});
+		});
+	});
+
+	// --- Navbar Scroll Effect ---
+	var header = document.querySelector('header');
+	if (header) {
+		window.addEventListener('scroll', function() {
+			if (window.scrollY > 20) {
+				// Pas di-scroll: Navbar jadi putih solid + ada bayangan
+				header.classList.add('shadow-md', 'bg-white');
+				header.classList.remove('bg-white/95');
+			} else {
+				// Pas di paling atas: Navbar agak transparan, no shadow
+				header.classList.remove('shadow-md', 'bg-white');
+				header.classList.add('bg-white/95');
+			}
+		});
+	}
 });
