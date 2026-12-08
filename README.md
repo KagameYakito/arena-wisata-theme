@@ -67,11 +67,11 @@ Karena ini adalah custom theme WordPress, Anda perlu menginstalnya di dalam envi
 	├── style.css
 	└── README.md
 
-## 🤖 Transparansi Penggunaan AI
+## 🤖 Transparansi Penggunaan QwenAI
 
 Dalam pengembangan proyek ini, saya menggunakan **Qwen (AI Assistant)** sebagai alat bantu untuk mempercepat proses development. Berikut adalah pembagian peran yang jelas:
 
-**Peran AI:**
+**Peran QwenAI:**
 - Men-generate boilerplate struktur file tema WordPress.
 - Membantu menulis utility classes Tailwind CSS untuk styling cepat.
 - Membantu debugging masalah routing dan template hierarchy.
