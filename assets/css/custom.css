@@ -27,3 +27,26 @@
 /* Transisi antar step */
 .step-panel { animation: stepFade .4s ease; }
 @keyframes stepFade { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+
+/* Step indicator center alignment */
+.step-indicator-container {
+	display: flex;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 2rem;
+}
+
+.step-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	flex: 1;
+	max-width: 120px;
+}
+
+.step-line-container {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	padding-top: 1.25rem;
+}
