@@ -4,7 +4,7 @@ Tema WordPress custom yang dikembangkan untuk PT FRESH GALANG MANDIRI, perusahaa
 
 ## 🎥 Video Demo
 
-[Link Video Demo Google Drive akan ditambahkan di sini]
+https://youtu.be/BMeHR63N088
 
 ## 🛠️ Tech Stack
 
