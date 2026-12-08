@@ -1,5 +1,4 @@
 <?php get_header(); ?>
-
 <section class="bg-surface py-10 sm:py-14">
 	<div class="max-w-7xl mx-auto px-4 sm:px-6">
 		<div class="reveal">
@@ -8,7 +7,6 @@
 		</div>
 	</div>
 </section>
-
 <section class="py-10 sm:py-14">
 	<div class="max-w-4xl mx-auto px-4 sm:px-6">
 		<div class="entry-content reveal">
@@ -16,5 +14,4 @@
 		</div>
 	</div>
 </section>
-
 <?php get_footer(); ?>
