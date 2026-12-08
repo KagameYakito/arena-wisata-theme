@@ -24,23 +24,23 @@
 			<span class="block text-brand font-extrabold tracking-wide">FRESH</span>
 			<span class="block text-navy font-bold italic text-sm">consultant</span>
 		</a>
-			<nav class="hidden lg:flex items-center gap-6 text-sm font-medium">
-				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="hover:text-brand">Beranda</a>
-				<a href="<?php echo esc_url( home_url( '/?page_id=12' ) ); ?>" class="hover:text-brand">Tentang Kami</a>
-				<div class="relative group">
-					<button class="flex items-center gap-1 hover:text-brand">Pelatihan
-						<svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
-					</button>
-					<div class="absolute left-0 mt-2 w-44 bg-white rounded-lg shadow-lg border border-slate-100 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition">
-						<a href="<?php echo esc_url( home_url( '/' ) ); ?>#sertifikasi" class="block px-4 py-2 text-sm hover:bg-surface">Sertifikasi</a>
-						<a href="<?php echo esc_url( home_url( '/' ) ); ?>#non-sertifikasi" class="block px-4 py-2 text-sm hover:bg-surface">Non Sertifikasi</a>
-						<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="block px-4 py-2 text-sm hover:bg-surface">Jadwal</a>
-					</div>
+		<nav class="hidden lg:flex items-center gap-6 text-sm font-medium">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="hover:text-brand">Beranda</a>
+			<a href="<?php echo esc_url( get_permalink( get_page_by_path( 'tentang-kami' ) ) ); ?>" class="hover:text-brand">Tentang Kami</a>
+			<div class="relative group">
+				<button class="flex items-center gap-1 hover:text-brand">Pelatihan
+					<svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+				</button>
+				<div class="absolute left-0 mt-2 w-44 bg-white rounded-lg shadow-lg border border-slate-100 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition">
+					<a href="<?php echo esc_url( home_url( '/' ) ); ?>#sertifikasi" class="block px-4 py-2 text-sm hover:bg-surface">Sertifikasi</a>
+					<a href="<?php echo esc_url( home_url( '/' ) ); ?>#non-sertifikasi" class="block px-4 py-2 text-sm hover:bg-surface">Non Sertifikasi</a>
+					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="block px-4 py-2 text-sm hover:bg-surface">Jadwal</a>
 				</div>
-				<a href="<?php echo esc_url( home_url( '/?page_id=13' ) ); ?>" class="hover:text-brand">Artikel</a>
-				<a href="<?php echo esc_url( home_url( '/?page_id=14' ) ); ?>" class="hover:text-brand">Aktivitas</a>
-				<a href="<?php echo esc_url( home_url( '/?page_id=15' ) ); ?>" class="hover:text-brand">Kontak</a>
-			</nav>
+			</div>
+			<a href="<?php echo esc_url( get_permalink( get_page_by_path( 'artikel' ) ) ); ?>" class="hover:text-brand">Artikel</a>
+			<a href="<?php echo esc_url( get_permalink( get_page_by_path( 'aktivitas' ) ) ); ?>" class="hover:text-brand">Aktivitas</a>
+			<a href="<?php echo esc_url( get_permalink( get_page_by_path( 'kontak' ) ) ); ?>" class="hover:text-brand">Kontak</a>
+		</nav>
 		<div class="flex items-center gap-3">
 			<button aria-label="Cari" class="w-9 h-9 grid place-items-center rounded-full border border-slate-200 hover:bg-surface">
 				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zM9.5 14A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
